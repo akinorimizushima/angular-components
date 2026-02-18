@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
 import { BoxComponent } from './box.component';
+import '../../../test-setup-browser';
 
 // ── Host wrapper for browser tests ──
 @Component({
@@ -59,13 +60,13 @@ describe('BoxComponent (Browser)', () => {
 
         fixture = TestBed.createComponent(TestHostComponent);
         host = fixture.componentInstance;
-        fixture.detectChanges();
         boxEl = fixture.nativeElement.querySelector('ui-box')!;
     });
 
     // ── Real browser computed style tests ──
 
     it('should render as block element with correct computed display', () => {
+        fixture.detectChanges();
         const computed = window.getComputedStyle(boxEl);
         expect(computed.display).toBe('block');
     });
@@ -176,6 +177,7 @@ describe('BoxComponent (Browser)', () => {
     // ── Content projection ──
 
     it('should project child elements in real DOM', () => {
+        fixture.detectChanges();
         const content = boxEl.querySelector('.box-content');
         expect(content).toBeTruthy();
         expect(content!.textContent?.trim()).toBe('Browser Test');

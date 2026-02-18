@@ -59,7 +59,7 @@ describe('BoxComponent', () => {
 
         fixture = TestBed.createComponent(TestHostComponent);
         host = fixture.componentInstance;
-        fixture.detectChanges();
+        // fixture.detectChanges(); // Removed this line
         boxEl = fixture.nativeElement.querySelector('ui-box')!;
     });
 
@@ -70,6 +70,7 @@ describe('BoxComponent', () => {
     });
 
     it('should project content via ng-content', () => {
+        fixture.detectChanges();
         expect(boxEl.textContent?.trim()).toBe('Hello Box');
     });
 
